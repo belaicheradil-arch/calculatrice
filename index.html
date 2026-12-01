@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVA CALC - Calculatrice Scientifique</title>
+
+    <link rel="stylesheet" href="style.css">
+  
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- En-tête -->
+        <div class="topline">
+            <div class="brand">
+                <span class="logo">N</span>
+                <span>NOVA <span>CALC</span></span>
+            </div>
+
+            <span class="tag">Scientific mode</span>
+        </div>
+
+        <!-- Calculatrice -->
+        <section class="calculator">
+
+            <!-- Écran -->
+            <div class="screen">
+
+                <div class="screen-meta">
+
+                    <button class="mode" id="angleMode">
+                        DEG
+                    </button>
+
+                    <span id="status">
+                        Prête à calculer
+                    </span>
+
+                </div>
+
+                <div class="expression" id="expression">
+                    0
+                </div>
+
+                <div class="result" id="result">
+                    0
+                </div>
+
+            </div>
+
+            <!-- Boutons -->
+            <div class="keys" id="keys">
+
+                <button class="key clear" data-action="clear">AC</button>
+                <button class="key utility" data-action="delete">DEL</button>
+                <button class="key function" data-value="(">(</button>
+                <button class="key function" data-value=")">)</button>
+                <button class="key operator" data-value="÷">÷</button>
+
+                <button class="key function" data-value="sin(">sin</button>
+                <button class="key function" data-value="cos(">cos</button>
+                <button class="key function" data-value="tan(">tan</button>
+                <button class="key function" data-value="sqrt(">√</button>
+                <button class="key operator" data-value="×">×</button>
+
+                <button class="key function" data-value="asin(">sin⁻¹</button>
+                <button class="key function" data-value="acos(">cos⁻¹</button>
+                <button class="key function" data-value="atan(">tan⁻¹</button>
+                <button class="key function" data-value="^2">x²</button>
+                <button class="key operator" data-value="−">−</button>
+
+                <button class="key function" data-value="log(">log</button>
+                <button class="key function" data-value="ln(">ln</button>
+                <button class="key function" data-value="^">xʸ</button>
+                <button class="key function" data-value="!">x!</button>
+                <button class="key operator" data-value="+">+</button>
+
+                <button class="key utility" data-value="π">π</button>
+                <button class="key utility" data-value="e">e</button>
+                <button class="key" data-value="7">7</button>
+                <button class="key" data-value="8">8</button>
+                <button class="key" data-value="9">9</button>
+
+                <button class="key utility" data-value="Ans">Ans</button>
+                <button class="key utility" data-value="%">%</button>
+                <button class="key" data-value="4">4</button>
+                <button class="key" data-value="5">5</button>
+                <button class="key" data-value="6">6</button>
+
+                <button class="key utility" data-value="±">±</button>
+                <button class="key utility" data-value=".">.</button>
+                <button class="key" data-value="1">1</button>
+                <button class="key" data-value="2">2</button>
+                <button class="key" data-value="3">3</button>
+
+                <button class="key zero" data-value="0">0</button>
+                <button class="key" data-value="00">00</button>
+                <button class="key equals" data-action="equals">=</button>
+
+            </div>
+
+            <!-- Historique -->
+            <div class="footer">
+
+                <span>Clavier compatible · Calculs précis</span>
+
+                <button class="history" id="historyToggle">
+                    Historique ↗
+                </button>
+
+            </div>
+
+            <div class="history-panel" id="historyPanel">
+                <div>Aucun calcul pour le moment.</div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

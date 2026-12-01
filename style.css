@@ -1,0 +1,456 @@
+
+/* ==============================
+   1. VARIABLES
+============================== */
+
+:root {
+    --bg: #0b1020;
+    --panel: rgba(19, 27, 49, 0.88);
+    --panel-2: #17213b;
+
+    --key: #202c49;
+    --key-hover: #2b3a5e;
+
+    --text: #f3f6ff;
+    --muted: #8f9bb8;
+
+    --accent: #8b7cff;
+    --accent-2: #43d9c5;
+
+    --danger: #ff718b;
+
+    --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+}
+
+
+/* ==============================
+   2. RESET
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* ==============================
+   3. BODY
+============================== */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: grid;
+    place-items: center;
+
+    padding: 28px 16px;
+
+    color: var(--text);
+
+    font-family: Inter, Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(139, 124, 255, 0.22),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(67, 217, 197, 0.13),
+            transparent 28%
+        ),
+        var(--bg);
+}
+
+
+/* ==============================
+   4. APP CONTAINER
+============================== */
+
+.app {
+    width: min(100%, 440px);
+}
+
+
+/* ==============================
+   5. HEADER
+============================== */
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 0 4px 14px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.logo {
+    width: 34px;
+    height: 34px;
+
+    border-radius: 11px;
+
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        var(--accent-2)
+    );
+
+    color: #081020;
+    font-weight: 900;
+}
+
+.brand span span {
+    color: var(--accent-2);
+}
+
+.tag {
+    color: var(--muted);
+
+    font-size: 11px;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+
+/* ==============================
+   6. CALCULATOR
+============================== */
+
+.calculator {
+    background: var(--panel);
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+
+    border-radius: 28px;
+
+    padding: 20px;
+
+    box-shadow: var(--shadow);
+
+    backdrop-filter: blur(18px);
+}
+
+
+/* ==============================
+   7. SCREEN
+============================== */
+
+.screen {
+    min-height: 142px;
+
+    padding: 15px 14px 18px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    text-align: right;
+
+    overflow: hidden;
+}
+
+.screen-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-bottom: 18px;
+}
+
+
+/* DEG / RAD BUTTON */
+
+.mode {
+    border: 1px solid rgba(139, 124, 255, 0.45);
+
+    color: #c7c0ff;
+
+    background: rgba(139, 124, 255, 0.12);
+
+    border-radius: 20px;
+
+    padding: 5px 11px;
+
+    cursor: pointer;
+
+    font-weight: 700;
+}
+
+
+/* EXPRESSION */
+
+.expression {
+    color: #aab5d0;
+
+    font-size: 18px;
+
+    min-height: 27px;
+
+    overflow-x: auto;
+    white-space: nowrap;
+
+    scrollbar-width: none;
+}
+
+
+/* RESULT */
+
+.result {
+    font-size: clamp(34px, 9vw, 46px);
+
+    font-weight: 650;
+
+    letter-spacing: -1.5px;
+
+    margin-top: 8px;
+
+    overflow-x: auto;
+    white-space: nowrap;
+
+    scrollbar-width: none;
+}
+
+.result.error {
+    color: var(--danger);
+    font-size: 24px;
+    letter-spacing: 0;
+}
+
+
+/* ==============================
+   8. BUTTONS GRID
+============================== */
+
+.keys {
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 9px;
+}
+
+
+/* GENERAL BUTTON */
+
+button.key {
+    border: 0;
+
+    border-radius: 14px;
+
+    min-height: 55px;
+
+    color: var(--text);
+
+    background: var(--key);
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.12s,
+        background 0.12s,
+        filter 0.12s;
+}
+
+
+/* HOVER EFFECT */
+
+button.key:hover {
+    background: var(--key-hover);
+}
+
+
+/* CLICK EFFECT */
+
+button.key:active {
+    transform: scale(0.95);
+}
+
+
+/* ==============================
+   9. BUTTON TYPES
+============================== */
+
+/* UTILITY BUTTONS */
+
+.key.utility {
+    color: #b7c2df;
+
+    background: #1a2540;
+}
+
+
+/* SCIENTIFIC BUTTONS */
+
+.key.function {
+    color: #bcb4ff;
+
+    background: rgba(139, 124, 255, 0.13);
+}
+
+
+/* OPERATORS */
+
+.key.operator {
+    color: var(--accent-2);
+
+    background: rgba(67, 217, 197, 0.12);
+
+    font-size: 20px;
+}
+
+
+/* CLEAR BUTTON */
+
+.key.clear {
+    color: #ff9bad;
+
+    background: rgba(255, 113, 139, 0.12);
+}
+
+
+/* EQUAL BUTTON */
+
+.key.equals {
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        #6558e8
+    );
+
+    color: white;
+
+    font-size: 22px;
+
+    box-shadow: 0 8px 22px rgba(139, 124, 255, 0.25);
+}
+
+
+/* ZERO BUTTON */
+
+.key.zero {
+    grid-column: span 2;
+}
+
+
+/* ==============================
+   10. FOOTER
+============================== */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    padding: 14px 5px 0;
+}
+
+
+/* HISTORY BUTTON */
+
+.history {
+    color: #bcb4ff;
+
+    cursor: pointer;
+
+    border: 0;
+    background: none;
+
+    font: inherit;
+}
+
+
+/* ==============================
+   11. HISTORY PANEL
+============================== */
+
+.history-panel {
+    display: none;
+
+    margin-top: 12px;
+
+    padding: 12px 14px;
+
+    border-radius: 16px;
+
+    background: rgba(23, 33, 59, 0.9);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    max-height: 150px;
+
+    overflow: auto;
+}
+
+.history-panel.show {
+    display: block;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 7px 0;
+
+    color: #aab5d0;
+
+    font-size: 13px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.history-item:last-child {
+    border: 0;
+}
+
+
+/* ==============================
+   12. RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 380px) {
+
+    .calculator {
+        padding: 14px;
+    }
+
+    .keys {
+        gap: 7px;
+    }
+
+    button.key {
+        min-height: 49px;
+        font-size: 14px;
+    }
+
+    .screen {
+        min-height: 128px;
+    }
+
+}
